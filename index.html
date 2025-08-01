@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería de Playeras</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+    
+        header {
+            background-color: #222; 
+            padding: 15px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+    
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    
+        .logo-container img {
+            height: 90px;
+            width: auto;
+        }
+    
+        h2 {
+            font-size: 3.0rem;
+            margin: 0;
+        }
+    
+        nav {
+            position: relative;
+        }
+    
+        .menu {
+            display: flex;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            gap: 20px;
+        }
+    
+        .menu > li {
+            position: relative;
+        }
+    
+        .menu > li > a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 15px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+    
+        .menu > li > a:hover {
+            border: 1px solid #fff;
+            border-radius: 5px;
+        }
+    
+        .submenu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #333;
+            padding: 10px 0;
+            list-style: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            border-radius: 5px;
+            z-index: 1000;
+        }
+    
+        .submenu li {
+            padding: 5px 20px;
+        }
+    
+        .submenu li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: normal;
+            transition: color 0.3s ease;
+        }
+    
+        .submenu li a:hover {
+            color: #00bcd4;
+        }
+    
+        .menu > li:hover .submenu {
+            display: block;
+        }
+    
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            text-align: center;
+        }
+    
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+    
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+    
+        .gallery img {
+            width: 100%;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+    
+        .gallery img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 25px rgba(255, 255, 255, 0.2);
+        }
+    
+        .customize-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 30px;
+            background-color: #333;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: bold;
+            border: 1px solid #555;
+            border-radius: 25px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+    
+        .customize-button:hover {
+            background-color: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+    </style>
+    
+    <script>
+        function redirigir(color) {
+            window.location.href = `seleccion-detalle.html?color=${color}`;
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo-container">
+                <img src="logo.jpeg" alt="Logo">
+                <h2>SeTú</h2>
+            </div>
+            <nav>
+                <ul class="menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li>
+                        <a href="#">Información</a>
+                        <ul class="submenu">
+                            <li><a href="mision.html">Misión</a></li>
+                            <li><a href="vision.html">Visión</a></li>
+                            <li><a href="valores.html">Valores</a></li>
+                            <li><a href="antecedentes.html">Antecedentes</a></li>
+                            <li><a href="normas.html">NOMS</a></li>
+                            <li><a href="organigrama.html">Organigrama</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="reseñas.html">Reseñas</a></li>
+                    <li><a href="preguntas_frecuentes.html">Preguntas Frecuentes</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    
+                    <li><a href="https://foursquare.com/v/51213956e4b0b14e2f9ed1a6" target="_blank">¿Dónde nos encontramos?</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Galería de Playeras</h1>
+        <div class="gallery">
+            <img src="blanca1.jpeg" alt="Playera Blanca" onclick="redirigir('blanco')">
+            <img src="blanca 2.jpeg" alt="Playera Blanca" onclick="redirigir('blanco')">
+            <img src="blanca3.jpeg" alt="Playera Blanca" onclick="redirigir('blanco')">
+            <img src="blanca4.jpeg" alt="Playera Blanca" onclick="redirigir('blanco')">
+            <img src="blanca5.jpeg" alt="Playera Blanca" onclick="redirigir('blanco')">
+            <img src="negra1.jpeg" alt="Playera Negra" onclick="redirigir('negro')">
+            <img src="negra2.jpeg" alt="Playera Negra" onclick="redirigir('negro')">
+            <img src="negra3.jpeg" alt="Playera Negra" onclick="redirigir('negro')">
+            <img src="negra4.jpeg" alt="Playera Negra" onclick="redirigir('negro')">
+            <img src="negra5.jpeg" alt="Playera Negra" onclick="redirigir('negro')">
+            <img src="negra6.jpeg" alt="Playera Negra" onclick="redirigir('negro')">
+            <img src="negra7.jpeg" alt="Playera Negra" onclick="redirigir('negro')">
+            <img src="negra8.jpeg" alt="Playera Negra" onclick="redirigir('negro')">
+            <img src="negra9.jpeg" alt="Playera Negra" onclick="redirigir('negro')">
+        </div>
+        <a href="pagina-diseno.html" class="customize-button">Personalizar diseño</a>
+    </div>
+</body>
+</html>

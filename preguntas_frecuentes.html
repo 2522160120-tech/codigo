@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preguntas Frecuentes</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #fff;
+            line-height: 1.8;
+        }
+
+        header {
+            background-color: #222; 
+            padding: 15px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-container img {
+            height: 90px;
+            width: auto;
+        }
+
+        h2 {
+            font-size: 3.0rem;
+            margin: 0;
+        }
+
+        nav {
+            position: relative;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 15px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            border: 1px solid #fff;
+            border-radius: 5px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #111;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #222;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .faq-item:hover {
+            background-color: #333;
+        }
+
+        .faq-item h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .faq-item p {
+            margin: 10px 0 0;
+            font-size: 0.9rem;
+            color: #ccc;
+            display: none;
+        }
+
+        .faq-item.active p {
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 10px 0;
+            font-size: 0.9rem;
+            color: #aaa;
+            border-top: 1px solid #444;
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const faqItems = document.querySelectorAll(".faq-item");
+
+            faqItems.forEach(item => {
+                item.addEventListener("click", function () {
+                    this.classList.toggle("active");
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo-container">
+                <img src="logo.jpeg" alt="Logo">
+                <h2>SeTú</h2>
+            </div>
+            <nav>
+                <a href="index.html">Inicio</a>
+               
+                <a href="contacto.html">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Preguntas Frecuentes</h1>
+
+        <div class="faq-item">
+            <h3>¿Cómo puedo personalizar mi camiseta?</h3>
+            <p>En nuestra tienda en línea, puedes subir tus diseños o utilizar nuestras herramientas para personalizar tus camisetas fácilmente.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>¿Cuánto tiempo tarda el envío?</h3>
+            <p>El tiempo de envío varía según la ubicación. Generalmente, las órdenes tardan entre 5 y 10 días hábiles en llegar.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>¿Qué materiales utilizan para sus prendas?</h3>
+            <p>Nuestras prendas están hechas con algodón 100% orgánico, asegurando calidad y sostenibilidad en cada pieza.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>¿Aceptan devoluciones?</h3>
+            <p>Sí, aceptamos devoluciones dentro de los primeros 30 días siempre que el producto no haya sido usado ni dañado.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>¿Puedo pedir camisetas al por mayor?</h3>
+            <p>Por supuesto. Ofrecemos descuentos especiales para pedidos al por mayor. Contáctanos para más información.</p>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 SeTú. Todos los derechos reservados.
+    </footer>
+</body>
+</html>

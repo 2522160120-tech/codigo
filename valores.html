@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valores</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #222; 
+            padding: 15px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-container img {
+            height: 90px;
+            width: auto;
+        }
+
+        h2 {
+            font-size: 3.0rem;
+            margin: 0;
+        }
+
+        nav {
+            position: relative;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 15px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            border: 1px solid #fff;
+            border-radius: 5px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #111;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #fff;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        ul li {
+            font-size: 1.2rem;
+            margin: 10px 0;
+            line-height: 1.8;
+            color: #ddd;
+            padding-left: 10px;
+            position: relative;
+        }
+
+        ul li::before {
+            content: "•";
+            color: #fff;
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+            line-height: 0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 10px 0;
+            font-size: 0.9rem;
+            color: #aaa;
+            border-top: 1px solid #444;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo-container">
+                <img src="logo.jpeg" alt="Logo">
+                <h2>SeTú</h2>
+            </div>
+            <nav>
+                <a href="index.html">Inicio</a>
+                
+                <a href="contacto.html">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Valores</h1>
+        <ul>
+            <li>Individualidad: Celebramos y promovemos la unicidad de cada persona.</li>
+            <li>Sostenibilidad: Comprometidos con prácticas y materiales que respetan el medio ambiente.</li>
+            <li>Calidad: Prendas de alta calidad, hechas para durar y satisfacer a nuestros clientes.</li>
+            <li>Innovación: Líderes en diseño personalizado y tecnología de producción sostenible.</li>
+            <li>Comunidad: Fomentamos una comunidad inclusiva y colaborativa.</li>
+            <li>Pasión: Guiados por nuestra pasión por la moda y la expresión personal.</li>
+        </ul>
+    </div>
+
+    <footer>
+        &copy; 2025 SeTú. Todos los derechos reservados.
+    </footer>
+</body>
+</html>

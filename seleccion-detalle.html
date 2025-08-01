@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalles de la Playera</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            color: #000;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+            background-color: #000;
+            color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header a:hover {
+            color: #ccc;
+        }
+
+        .header a img {
+            width: 24px;
+            height: 24px;
+            margin-right: 8px;
+        }
+
+        .header-icon {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        .header-icon img {
+            width: 32px;
+            height: 32px;
+            margin-right: 10px;
+            filter: invert(1);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input, select, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #000;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #444;
+        }
+
+        .result, .payment-methods {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-icon" onclick="window.location.href='index.html'">
+            <img src="https://cdn-icons-png.flaticon.com/512/93/93634.png" alt="Regresar" />
+            <span>Inicio</span>
+        </div>
+        
+        <h2 >SeTú</h2>
+    </div>
+
+    <div class="container">
+        <h1>Detalles de tu Playera</h1>
+        <form id="details-form">
+            <div class="form-group">
+                <label for="color">Color:</label>
+                <select id="color">
+                    <option value="blanco">Blanca</option>
+                    <option value="negro">Negra</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="talla">Talla:</label>
+                <select id="talla">
+                    <option value="CH">CH</option>
+                    <option value="M">M</option>
+                    <option value="G">G</option>
+                    <option value="XG">XG</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="cantidad">Cantidad:</label>
+                <input type="number" id="cantidad" min="1" value="1">
+            </div>
+            
+            <!-- Nueva sección para la dirección -->
+            <div class="form-group">
+                <label for="direccion">Dirección de envío:</label>
+                <input type="text" id="direccion" placeholder="Ingresa tu dirección">
+            </div>
+            
+            <button type="button" onclick="calcularCompra()">Añadir al carrito</button>
+        </form>
+
+        <div id="result" class="result hidden"></div>
+
+        <div id="payment-section" class="payment-methods hidden">
+            <h3>Selecciona tu método de pago:</h3>
+            <div class="form-group">
+                <input type="radio" id="efectivo" name="payment-method" value="efectivo">
+                <label for="efectivo">Efectivo</label>
+            </div>
+            <div class="form-group">
+                <input type="radio" id="tarjeta" name="payment-method" value="tarjeta">
+                <label for="tarjeta">Tarjeta</label>
+            </div>
+            <button type="button" onclick="mostrarFormularioPago()">Procesar Pago</button>
+        </div>
+
+        <div id="card-form" class="card-form hidden">
+            <h3>Información de la Tarjeta</h3>
+            <div class="form-group">
+                <label for="card-number">Número de Tarjeta:</label>
+                <input type="text" id="card-number" placeholder="1234 5678 9012 3456">
+            </div>
+            <div class="form-group">
+                <label for="card-holder">Titular de la Tarjeta:</label>
+                <input type="text" id="card-holder" placeholder="Nombre del Titular">
+            </div>
+            <div class="form-group">
+                <label for="card-expiry">Fecha de Vencimiento:</label>
+                <input type="month" id="card-expiry">
+            </div>
+            <div class="form-group">
+                <label for="card-cvv">CVV:</label>
+                <input type="text" id="card-cvv" placeholder="123">
+            </div>
+            <button type="button" onclick="procesarPagoTarjeta()">Confirmar Pago</button>
+        </div>
+    </div>
+
+    <script>
+        let pedido = {};
+
+        function calcularCompra() {
+            const color = document.getElementById('color').value;
+            const talla = document.getElementById('talla').value;
+            const cantidad = parseInt(document.getElementById('cantidad').value);
+            const direccion = document.getElementById('direccion').value;
+            
+            if (!direccion) {
+                alert("Por favor, ingresa tu dirección de envío.");
+                return;
+            }
+
+            const precioUnitario = 150;
+            const total = cantidad * precioUnitario;
+            const envioGratis = total > 500;
+            const costoEnvio = envioGratis ? 0 : 50;
+            const totalFinal = total + costoEnvio;
+
+            pedido = { color, talla, cantidad, total, costoEnvio, totalFinal, direccion };
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `
+                <h3>Resumen de tu compra:</h3>
+                <p><strong>Color:</strong> ${color}</p>
+                <p><strong>Talla:</strong> ${talla}</p>
+                <p><strong>Cantidad:</strong> ${cantidad}</p>
+                <p><strong>Total:</strong> $${total.toFixed(2)}</p>
+                <p><strong>Envío:</strong> $${costoEnvio.toFixed(2)}</p>
+                <p><strong>Total Final:</strong> $${totalFinal.toFixed(2)}</p>
+                <p><strong>Dirección:</strong> ${direccion}</p>
+                ${envioGratis ? '<p class="free-shipping">¡Felicidades! Tienes envío gratis.</p>' : ''}
+            `;
+            resultDiv.classList.remove('hidden');
+            document.getElementById('payment-section').classList.remove('hidden');
+        }
+
+        function mostrarFormularioPago() {
+            const metodoPago = document.querySelector('input[name="payment-method"]:checked');
+            if (!metodoPago) {
+                alert('Por favor, selecciona un método de pago.');
+                return;
+            }
+
+            if (metodoPago.value === 'tarjeta') {
+                document.getElementById('card-form').classList.remove('hidden');
+            } else {
+                alert('Pago en efectivo seleccionado.');
+                generarPDF();
+            }
+        }
+
+        function procesarPagoTarjeta() {
+            const cardNumber = document.getElementById('card-number').value.trim();
+            const cardHolder = document.getElementById('card-holder').value.trim();
+            const cardExpiry = document.getElementById('card-expiry').value;
+            const cardCvv = document.getElementById('card-cvv').value.trim();
+
+            if (!cardNumber || !cardHolder || !cardExpiry || !cardCvv) {
+                alert('Por favor, completa todos los campos de la tarjeta.');
+                return;
+            }
+
+            alert('Pago procesado con tarjeta exitosamente.');
+            generarPDF();
+        }
+
+        function generarPDF() {
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF();
+
+            const uniqueCode = `ORD-${Date.now()}`;
+            pedido.codigo = uniqueCode;
+
+            const barcodeCanvas = document.createElement('canvas');
+            JsBarcode(barcodeCanvas, uniqueCode, { format: "CODE128", width: 2, height: 40, displayValue: true });
+            const barcodeDataUrl = barcodeCanvas.toDataURL();
+
+            pdf.setFontSize(18);
+            pdf.text("Comprobante de Compra", 10, 20);
+            pdf.setFontSize(12);
+            pdf.text(`Color: ${pedido.color}`, 10, 40);
+            pdf.text(`Talla: ${pedido.talla}`, 10, 50);
+            pdf.text(`Cantidad: ${pedido.cantidad}`, 10, 60);
+            pdf.text(`Total: $${pedido.total.toFixed(2)}`, 10, 70);
+            pdf.text(`Envío: $${pedido.costoEnvio.toFixed(2)}`, 10, 80);
+            pdf.text(`Total Final: $${pedido.totalFinal.toFixed(2)}`, 10, 90);
+            pdf.text(`Dirección: ${pedido.direccion}`, 10, 100);
+
+            pdf.addImage(barcodeDataUrl, 'PNG', 10, 110, 100, 40);
+            pdf.text("Gracias por tu compra.", 10, 160);
+            pdf.save("comprobante-compra.pdf");
+        }
+    </script>
+</body>
+</html>
